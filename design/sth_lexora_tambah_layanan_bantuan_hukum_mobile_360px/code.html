@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STH Lexora — Tambah Layanan Bantuan Hukum (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#14243A',
+        'dark-navy': '#0B1728',
+        'ivory': '#F7F5EF',
+        'white': '#FFFFFF',
+        'academic-gold': '#C5A15B',
+        'gold-text': '#775A1B',
+        'primary': '#14243A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#213148',
+        'on-primary-container': '#EBF1FF',
+        'secondary': '#C5A15B',
+        'on-secondary': '#0B1728',
+        'surface': '#F7F5EF',
+        'on-surface': '#14243A',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F1EB',
+        'surface-container': '#E4E2DD',
+        'on-surface-variant': '#44474D',
+        'outline': '#75777D',
+        'outline-variant': '#C8C6C1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '72px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- MOBILE TOP BAR -->
+  <header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant">
+    <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <button id="mobile-nav-toggle" type="button" aria-label="Buka menu panel admin" aria-expanded="false" class="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+
+        <div class="flex flex-col min-w-0">
+          <span class="font-body text-label-sm text-on-surface-variant truncate" data-design-text-token="label-sm">Admin / Bantuan Hukum / Tambah</span>
+          <span class="font-headline text-title-md text-on-surface leading-none truncate" data-design-text-token="title-md">Tambah Layanan</span>
+        </div>
+      </div>
+
+      <div class="w-9 h-9 rounded-full bg-primary text-secondary border border-secondary/40 flex items-center justify-center shrink-0">
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">AD</span>
+      </div>
+    </div>
+
+    <!-- COLLAPSIBLE MOBILE ADMIN DRAWER -->
+    <div id="mobile-nav-drawer" hidden class="bg-dark-navy text-on-primary border-t border-primary-container px-gutter-md py-gutter-md">
+      <nav aria-label="Menu Administrasi Mobile" class="flex flex-col gap-gutter-xs">
+        <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-sm text-on-primary-container font-body text-body-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../admin-berita-mobile/AdminBeritaMobile.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-sm text-on-primary-container font-body text-body-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">newspaper</span>
+          <span>Berita</span>
+        </a>
+        <a href="../admin-pengumuman-mobile/AdminPengumumanMobile.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-sm text-on-primary-container font-body text-body-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+          <span>Pengumuman</span>
+        </a>
+        <a href="../admin-program-studi-mobile/AdminProgramStudiMobile.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-sm text-on-primary-container font-body text-body-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+          <span>Program Studi</span>
+        </a>
+        <a href="../admin-fasilitas-mobile/AdminFasilitasMobile.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-sm text-on-primary-container font-body text-body-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+          <span>Fasilitas</span>
+        </a>
+        <a href="../admin-bantuan-hukum-mobile/AdminBantuanHukumMobile.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-sm bg-primary text-secondary font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">balance</span>
+          <span>Layanan Bantuan Hukum</span>
+        </a>
+        <a href="../admin-artikel-hukum-mobile/AdminArtikelHukumMobile.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-sm text-on-primary-container font-body text-body-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+          <span>Artikel Hukum</span>
+        </a>
+        <a href="../admin-pengaturan-mobile/AdminPengaturanMobile.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-sm text-on-primary-container font-body text-body-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+          <span>Pengaturan Website</span>
+        </a>
+        <a href="#pengguna" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-sm text-on-primary-container font-body text-body-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+          <span>Pengguna</span>
+        </a>
+        <div class="my-gutter-xs border-t border-primary-container"></div>
+        <a href="../admin-login-mobile/AdminLoginMobile.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-sm text-secondary font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Keluar</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+    <!-- PAGE HEADER -->
+    <section class="flex flex-col gap-gutter-sm">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Tambah Layanan Bantuan Hukum</h1>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          Tambahkan atau perbarui informasi layanan bantuan hukum publik Klinik Hukum STH Lexora.
+        </p>
+      </div>
+
+      <a href="../admin-bantuan-hukum-mobile/AdminBantuanHukumMobile.html" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Kembali ke Daftar Layanan</span>
+      </a>
+    </section>
+
+    <!-- MOBILE FORM -->
+    <form action="../admin-bantuan-hukum-mobile/AdminBantuanHukumMobile.html" method="post" class="flex flex-col gap-gutter-md">
+      <!-- SECTION A: INFORMASI LAYANAN -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md text-on-surface pb-gutter-xs border-b border-outline-variant" data-design-text-token="title-md">
+          A. Informasi Layanan
+        </h2>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="nama-layanan-mobile" class="font-label text-label-lg text-on-surface">
+            Nama Layanan <span class="text-error">*</span>
+          </label>
+          <input id="nama-layanan-mobile" name="name" type="text" value="Konsultasi Hukum Perdata" placeholder="Masukkan nama layanan..." required class="w-full px-gutter-md py-2.5 bg-surface border border-outline-variant rounded-sm font-body text-body-md text-on-surface">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="slug-layanan-mobile" class="font-label text-label-lg text-on-surface">
+            Slug URL
+          </label>
+          <input id="slug-layanan-mobile" name="slug" type="text" value="konsultasi-hukum-perdata" placeholder="nama-layanan" class="w-full px-gutter-md py-2.5 bg-surface border border-outline-variant rounded-sm font-body text-body-sm text-on-surface">
+          <span class="font-body text-body-sm text-on-surface-variant">Otomatis dari nama layanan, dapat disesuaikan.</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="deskripsi-layanan-mobile" class="font-label text-label-lg text-on-surface">
+            Deskripsi Layanan <span class="text-error">*</span>
+          </label>
+          <div class="border border-outline-variant rounded-sm overflow-hidden bg-surface">
+            <div role="toolbar" aria-label="Alat pemformatan teks" class="bg-surface-container-low border-b border-outline-variant px-gutter-sm py-2 flex items-center gap-gutter-xs">
+              <button type="button" aria-label="Tebal" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_bold</span>
+              </button>
+              <button type="button" aria-label="Miring" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_italic</span>
+              </button>
+              <button type="button" aria-label="Garis Bawah" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_underlined</span>
+              </button>
+              <button type="button" aria-label="Daftar Poin" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_list_bulleted</span>
+              </button>
+              <button type="button" aria-label="Tautan" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">link</span>
+              </button>
+            </div>
+
+            <textarea id="deskripsi-layanan-mobile" name="description" rows="6" class="w-full p-gutter-md bg-surface-container-lowest border-0 font-body text-body-md text-on-surface focus:ring-0 leading-relaxed">Layanan konsultasi hukum perdata non-litigasi yang diselenggarakan oleh Klinik Bantuan Hukum STH Lexora bersama dosen pembimbing dan advokat mitra secara cuma-cuma.</textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION B: PERSYARATAN DAN JADWAL -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md text-on-surface pb-gutter-xs border-b border-outline-variant" data-design-text-token="title-md">
+          B. Persyaratan dan Jadwal
+        </h2>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="persyaratan-layanan-mobile" class="font-label text-label-lg text-on-surface">
+            Persyaratan
+          </label>
+          <textarea id="persyaratan-layanan-mobile" name="requirements" rows="4" class="w-full px-gutter-md py-2.5 bg-surface border border-outline-variant rounded-sm font-body text-body-md text-on-surface leading-relaxed">1. Membawa kartu identitas diri (KTP) yang masih berlaku.
+2. Membawa salinan dokumen pendukung terkait permasalahan keperdataan.
+3. Mengisi formulir pendaftaran konsultasi.</textarea>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="jadwal-layanan-mobile" class="font-label text-label-lg text-on-surface">
+            Jadwal Layanan
+          </label>
+          <textarea id="jadwal-layanan-mobile" name="schedule" rows="3" class="w-full px-gutter-md py-2.5 bg-surface border border-outline-variant rounded-sm font-body text-body-md text-on-surface leading-relaxed">Senin &amp; Rabu, pukul 09.00–14.00 WIB
+Pendaftaran sesi dibuka mulai pukul 08.30 WIB.</textarea>
+        </div>
+      </section>
+
+      <!-- SECTION C: INFORMASI KONTAK -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md text-on-surface pb-gutter-xs border-b border-outline-variant" data-design-text-token="title-md">
+          C. Informasi Kontak
+        </h2>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="kontak-layanan-mobile" class="font-label text-label-lg text-on-surface">
+            Informasi Kontak
+          </label>
+          <textarea id="kontak-layanan-mobile" name="contact_info" rows="4" placeholder="Contoh:
+Unit Klinik Bantuan Hukum, Gedung Akademik Lt. 1
+Surel: contoh-unit@institusi.ac.id
+Telepon: (021) 000-0000" class="w-full px-gutter-md py-2.5 bg-surface border border-outline-variant rounded-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant leading-relaxed"></textarea>
+        </div>
+      </section>
+
+      <!-- SECTION D: STATUS & ACTIONS -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md text-on-surface pb-gutter-xs border-b border-outline-variant" data-design-text-token="title-md">
+          D. Status Layanan
+        </h2>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="status-layanan-mobile" class="font-label text-label-lg text-on-surface">
+            Status Publikasi
+          </label>
+          <select id="status-layanan-mobile" name="status" class="w-full py-2.5 px-gutter-md bg-surface border border-outline-variant rounded-sm font-body text-body-md text-on-surface">
+            <option value="active" selected>Aktif</option>
+            <option value="inactive">Tidak Aktif</option>
+          </select>
+        </div>
+
+        <div class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-sm">
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-3 rounded-sm font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+            <span>Simpan Layanan</span>
+          </button>
+
+          <a href="../admin-bantuan-hukum-mobile/AdminBantuanHukumMobile.html" class="w-full inline-flex items-center justify-center px-gutter-md py-2.5 rounded-sm border border-outline-variant bg-surface text-on-surface-variant font-label text-label-lg">
+            <span>Batal</span>
+          </a>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-nav-toggle');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isHidden = drawer.hasAttribute('hidden');
+          if (isHidden) {
+            drawer.removeAttribute('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            drawer.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

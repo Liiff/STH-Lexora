@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STH Lexora — Tambah Pengumuman (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#14243A',
+        'dark-navy': '#0B1728',
+        'ivory': '#F7F5EF',
+        'white': '#FFFFFF',
+        'academic-gold': '#C5A15B',
+        'gold-text': '#775A1B',
+        'primary': '#14243A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#213148',
+        'on-primary-container': '#EBF1FF',
+        'secondary': '#C5A15B',
+        'on-secondary': '#0B1728',
+        'surface': '#F7F5EF',
+        'on-surface': '#14243A',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F1EB',
+        'surface-container': '#E4E2DD',
+        'on-surface-variant': '#44474D',
+        'outline': '#75777D',
+        'outline-variant': '#C8C6C1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '72px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- MOBILE TOP BAR -->
+  <header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant">
+    <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <button id="mobile-nav-toggle" type="button" aria-label="Buka menu panel admin" aria-expanded="false" class="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+
+        <div class="flex flex-col min-w-0">
+          <span class="font-body text-label-sm text-on-surface-variant truncate" data-design-text-token="label-sm">Admin / Pengumuman / Tambah Pengumuman</span>
+          <span class="font-headline text-title-md text-on-surface leading-none truncate" data-design-text-token="title-md">Tambah Pengumuman</span>
+        </div>
+      </div>
+
+      <div class="w-9 h-9 rounded-full bg-primary text-secondary border border-secondary/40 flex items-center justify-center shrink-0">
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">AD</span>
+      </div>
+    </div>
+
+    <!-- COLLAPSIBLE MOBILE ADMIN DRAWER -->
+    <div id="mobile-nav-drawer" hidden class="bg-dark-navy text-on-primary border-t border-primary-container px-gutter-md py-gutter-md">
+      <nav aria-label="Menu Administrasi Mobile" class="flex flex-col gap-gutter-xs">
+        <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-sm text-on-primary-container font-body text-body-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../admin-berita-mobile/AdminBeritaMobile.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-sm text-on-primary-container font-body text-body-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">newspaper</span>
+          <span>Berita</span>
+        </a>
+        <a href="../admin-pengumuman-mobile/AdminPengumumanMobile.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-sm bg-primary text-secondary font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+          <span>Pengumuman</span>
+        </a>
+        <a href="../admin-program-studi-mobile/AdminProgramStudiMobile.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-sm text-on-primary-container font-body text-body-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+          <span>Program Studi</span>
+        </a>
+        <a href="#fasilitas" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-sm text-on-primary-container font-body text-body-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+          <span>Fasilitas</span>
+        </a>
+        <a href="#bantuan-hukum" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-sm text-on-primary-container font-body text-body-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">balance</span>
+          <span>Layanan Bantuan Hukum</span>
+        </a>
+        <a href="#artikel-hukum" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-sm text-on-primary-container font-body text-body-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+          <span>Artikel Hukum</span>
+        </a>
+        <a href="#pengaturan" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-sm text-on-primary-container font-body text-body-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+          <span>Pengaturan Website</span>
+        </a>
+        <a href="#pengguna" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-sm text-on-primary-container font-body text-body-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+          <span>Pengguna</span>
+        </a>
+        <div class="my-gutter-xs border-t border-primary-container"></div>
+        <a href="../admin-login-mobile/AdminLoginMobile.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-sm text-secondary font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Keluar</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+    <!-- PAGE HEADER -->
+    <section class="flex flex-col gap-gutter-xs">
+      <h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Tambah Pengumuman</h1>
+      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+        Buat atau perbarui pengumuman resmi akademik STH Lexora.
+      </p>
+    </section>
+
+    <form action="../admin-pengumuman-mobile/AdminPengumumanMobile.html" method="post" class="flex flex-col gap-gutter-md">
+      <!-- CONTENT CARD -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md text-on-surface pb-gutter-xs border-b border-outline-variant" data-design-text-token="title-md">
+          Konten Pengumuman
+        </h2>
+
+        <!-- Judul Pengumuman -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="judul-pengumuman-mobile" class="font-label text-label-lg text-on-surface">
+            Judul Pengumuman <span class="text-error">*</span>
+          </label>
+          <input id="judul-pengumuman-mobile" name="title" type="text" value="Jadwal Pelaksanaan Ujian Akhir Semester Genap" placeholder="Masukkan judul pengumuman..." required class="w-full px-gutter-md py-2.5 bg-surface border border-outline-variant rounded-sm font-body text-body-md text-on-surface">
+        </div>
+
+        <!-- Slug -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="slug-pengumuman-mobile" class="font-label text-label-lg text-on-surface">
+            Slug URL
+          </label>
+          <input id="slug-pengumuman-mobile" name="slug" type="text" value="jadwal-pelaksanaan-ujian-akhir-semester-genap" placeholder="judul-pengumuman-anda" class="w-full px-gutter-md py-2.5 bg-surface border border-outline-variant rounded-sm font-body text-body-sm text-on-surface">
+          <span class="font-body text-label-sm text-on-surface-variant">Otomatis dari judul, dapat disesuaikan.</span>
+        </div>
+
+        <!-- Isi Pengumuman -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="isi-pengumuman-mobile" class="font-label text-label-lg text-on-surface">
+            Isi Pengumuman <span class="text-error">*</span>
+          </label>
+          <div class="border border-outline-variant rounded-sm overflow-hidden bg-surface">
+            <div role="toolbar" aria-label="Alat pemformatan teks" class="bg-surface-container-low border-b border-outline-variant px-gutter-xs py-1.5 flex flex-wrap items-center gap-1">
+              <button type="button" aria-label="Tebal" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_bold</span>
+              </button>
+              <button type="button" aria-label="Miring" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_italic</span>
+              </button>
+              <button type="button" aria-label="Garis Bawah" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_underlined</span>
+              </button>
+              <button type="button" aria-label="Daftar Poin" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_list_bulleted</span>
+              </button>
+              <button type="button" aria-label="Tautan" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">link</span>
+              </button>
+            </div>
+            <textarea id="isi-pengumuman-mobile" name="content" rows="8" placeholder="Tulis isi pengumuman resmi di sini..." class="w-full p-gutter-md bg-surface-container-lowest border-0 font-body text-body-md text-on-surface leading-relaxed">Diberitahukan kepada seluruh mahasiswa STH Lexora bahwa Ujian Akhir Semester (UAS) akan dilaksanakan pada tanggal 11 s.d. 22 Januari 2027.</textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- PUBLISHING SETTINGS CARD -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md text-on-surface pb-gutter-xs border-b border-outline-variant" data-design-text-token="title-md">
+          Pengaturan Publikasi
+        </h2>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="tanggal-pengumuman-mobile" class="font-label text-label-lg text-on-surface">
+            Tanggal Publikasi
+          </label>
+          <input id="tanggal-pengumuman-mobile" name="published_at" type="date" value="2026-12-26" class="w-full py-2.5 px-gutter-md bg-surface border border-outline-variant rounded-sm font-body text-body-md text-on-surface tabular-nums">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="status-pengumuman-mobile" class="font-label text-label-lg text-on-surface">
+            Status
+          </label>
+          <select id="status-pengumuman-mobile" name="status" class="w-full py-2.5 px-gutter-md bg-surface border border-outline-variant rounded-sm font-body text-body-md text-on-surface">
+            <option value="draft">Draft</option>
+            <option value="published" selected>Published</option>
+          </select>
+        </div>
+
+        <div class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-sm">
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-3 rounded-sm font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">publish</span>
+            <span>Publikasikan</span>
+          </button>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs border border-primary bg-surface-container-lowest text-primary px-gutter-md py-2.5 rounded-sm font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+            <span>Simpan Draft</span>
+          </button>
+
+          <a href="../admin-pengumuman-mobile/AdminPengumumanMobile.html" class="w-full inline-flex items-center justify-center px-gutter-md py-2.5 rounded-sm border border-outline-variant bg-surface text-on-surface-variant font-label text-label-lg">
+            <span>Batal</span>
+          </a>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('mobile-nav-toggle');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', function () {
+          var isHidden = drawer.hasAttribute('hidden');
+          if (isHidden) {
+            drawer.removeAttribute('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          } else {
+            drawer.setAttribute('hidden', '');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var titleInput = document.getElementById('judul-pengumuman-mobile');
+      var slugInput = document.getElementById('slug-pengumuman-mobile');
+      var slugEdited = false;
+      if (slugInput) {
+        slugInput.addEventListener('input', function () {
+          slugEdited = true;
+        });
+      }
+      if (titleInput && slugInput) {
+        titleInput.addEventListener('input', function () {
+          if (!slugEdited) {
+            slugInput.value = titleInput.value
+              .toLowerCase()
+              .trim()
+              .replace(/[^a-z0-9\s-]/g, '')
+              .replace(/\s+/g, '-')
+              .replace(/-+/g, '-');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
