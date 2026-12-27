@@ -66,6 +66,13 @@ return [
             'report' => false,
         ],
 
+        /*
+        | Disk S3-compatible untuk Supabase Storage (bucket publik).
+        | Path-style wajib untuk endpoint Supabase. URL publik diambil dari
+        | AWS_URL, mis. https://<ref>.supabase.co/storage/v1/object/public/<bucket>.
+        | Opsi checksum "when_required" menjaga kompatibilitas dengan endpoint
+        | S3-compatible yang belum mendukung checksum default AWS SDK terbaru.
+        */
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),
@@ -74,7 +81,10 @@ return [
             'bucket' => env('AWS_BUCKET'),
             'url' => env('AWS_URL'),
             'endpoint' => env('AWS_ENDPOINT'),
-            'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
+            'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', true),
+            'visibility' => 'public',
+            'request_checksum_calculation' => 'when_required',
+            'response_checksum_validation' => 'when_required',
             'throw' => false,
             'report' => false,
         ],
