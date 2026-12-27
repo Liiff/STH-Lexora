@@ -162,6 +162,67 @@
         font-feature-settings: 'liga';
         -webkit-font-smoothing: antialiased;
     }
+
+    /* Form & tombol panel admin — Academic Elegance */
+    .form-label {
+        @apply mb-gutter-xs block font-label text-label-lg text-on-surface;
+    }
+
+    .form-input {
+        @apply w-full rounded-sm border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary;
+    }
+
+    .form-textarea {
+        @apply block w-full rounded-sm border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md leading-relaxed text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary;
+    }
+
+    .form-hint {
+        @apply mt-gutter-xs font-body text-body-sm text-on-surface-variant;
+    }
+
+    .form-error {
+        @apply mt-gutter-xs font-body text-body-sm text-error;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-gutter-xs rounded-sm bg-primary px-gutter-md py-2.5 font-label text-label-lg text-on-primary transition-colors duration-150 hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary;
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-gutter-xs rounded-sm border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 font-label text-label-lg text-on-surface transition-colors duration-150 hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary;
+    }
+
+    .btn-danger {
+        @apply inline-flex items-center justify-center gap-gutter-xs rounded-sm bg-error px-gutter-md py-2.5 font-label text-label-lg text-on-error transition-colors duration-150 hover:bg-error/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary;
+    }
+
+    .admin-card {
+        @apply rounded-md border border-outline-variant bg-surface-container-lowest;
+    }
+
+    .table-th {
+        @apply whitespace-nowrap px-gutter-md py-gutter-sm text-left font-label text-label-sm uppercase text-on-surface-variant;
+    }
+
+    .table-td {
+        @apply px-gutter-md py-gutter-md align-middle;
+    }
+
+    .badge {
+        @apply inline-flex items-center whitespace-nowrap rounded-sm px-gutter-sm py-0.5 font-label text-label-sm;
+    }
+
+    .badge-primary {
+        @apply bg-primary/10 text-primary;
+    }
+
+    .badge-gold {
+        @apply bg-secondary/20 text-gold-text;
+    }
+
+    .badge-muted {
+        @apply border border-outline-variant bg-surface-container text-on-surface-variant;
+    }
 }
 
 [x-cloak] {

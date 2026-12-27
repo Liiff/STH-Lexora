@@ -1,40 +1,29 @@
 @php
     $site = \App\Support\PublicShowcaseData::site();
+    $hero = \App\Support\PublicShowcaseData::homeHero();
     $welcome = \App\Support\PublicShowcaseData::welcome();
 
-    $legalHighlights = [
-        [
-            'icon' => 'gavel',
-            'eyebrow' => 'Klinik Hukum Publik',
-            'title' => 'Konsultasi Hukum Gratis',
-            'description' => 'Layanan konsultasi tatap muka dan daring untuk persoalan perdata, ketenagakerjaan, serta perlindungan konsumen bersama dosen pembimbing dan advokat publik.',
-            'href' => route('layanan-bantuan-hukum.show', 'konsultasi-hukum-perdata'),
-        ],
-        [
-            'icon' => 'balance',
-            'eyebrow' => 'Pendampingan Perkara',
-            'title' => 'Bantuan Litigasi Pro Bono',
-            'description' => 'Pendampingan hukum di pengadilan bagi kelompok rentan dan masyarakat tidak mampu guna menjamin pemenuhan hak atas peradilan yang adil.',
-            'href' => route('layanan-bantuan-hukum.show', 'pendampingan-hukum-masyarakat'),
-        ],
-        [
-            'icon' => 'handshake',
-            'eyebrow' => 'Penyelesaian Non-Litigasi',
-            'title' => 'Mediasi & Edukasi Hukum',
-            'description' => 'Fasilitasi mediasi sengketa warga secara musyawarah serta program penyuluhan kesadaran hukum di tingkat kelurahan dan sekolah.',
-            'href' => route('layanan-bantuan-hukum.show', 'edukasi-penyuluhan-hukum'),
-        ],
-    ];
+    $highlightEyebrows = ['Klinik Hukum Publik', 'Pendampingan Perkara', 'Penyelesaian Non-Litigasi'];
+    $legalHighlights = [];
+    foreach (array_slice($services, 0, 3) as $index => $service) {
+        $legalHighlights[] = [
+            'icon' => $service['icon'],
+            'eyebrow' => $highlightEyebrows[$index] ?? 'Layanan Bantuan Hukum',
+            'title' => $service['title'],
+            'description' => $service['short_description'],
+            'href' => route('layanan-bantuan-hukum.show', $service['slug']),
+        ];
+    }
 @endphp
 
 <x-layout>
     {{-- HERO --}}
     <x-page-hero
-        image="images/perpustakaan-hukum.png"
-        image-alt="Gedung Perpustakaan Hukum dan Ruang Akademik STH Lexora"
-        eyebrow="Sekolah Tinggi Hukum Lexora"
-        title="Membangun Integritas, Menegakkan Keadilan."
-        description="Institusi pendidikan tinggi hukum terkemuka di Indonesia yang memadukan tradisi keilmuan hukum klasik, riset konstitusional mutakhir, dan pengabdian masyarakat berstandar internasional."
+        :image="$hero['image']"
+        :image-alt="$hero['image_alt']"
+        :eyebrow="$hero['eyebrow']"
+        :title="$hero['title']"
+        :description="$hero['description']"
     >
         <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
             <a href="{{ route('program-studi.index') }}"
@@ -89,17 +78,24 @@
                 </a>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-                <div class="lg:col-span-7">
-                    <x-card.news-featured :news="$featuredNews" />
-                </div>
+            @if ($featuredNews !== null)
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+                    <div class="lg:col-span-7">
+                        <x-card.news-featured :news="$featuredNews" />
+                    </div>
 
-                <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
-                    @foreach ($supportingNews as $news)
-                        <x-card.news-horizontal :news="$news" class="flex-1" />
-                    @endforeach
+                    <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+                        @foreach ($supportingNews as $news)
+                            <x-card.news-horizontal :news="$news" class="flex-1" />
+                        @endforeach
+                    </div>
                 </div>
-            </div>
+            @else
+                <div class="text-center py-section-sm border border-dashed border-outline-variant rounded-md bg-surface-container-lowest">
+                    <p class="font-headline text-headline-sm text-on-surface">Belum ada berita terbit</p>
+                    <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Berita yang diterbitkan akan tampil di bagian ini.</p>
+                </div>
+            @endif
         </div>
     </section>
 
@@ -141,22 +137,29 @@
                 </a>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-                @foreach ($legalHighlights as $highlight)
-                    <a href="{{ $highlight['href'] }}" class="group bg-primary-container border border-secondary/30 rounded-md p-gutter-lg flex flex-col gap-gutter-md h-full hover:bg-primary-container/80 hover:border-secondary transition-colors duration-150">
-                        <span class="material-symbols-outlined text-headline-md text-secondary" aria-hidden="true">{{ $highlight['icon'] }}</span>
-                        <header class="flex flex-col gap-gutter-xs">
-                            <span class="font-label text-label-sm uppercase text-secondary">{{ $highlight['eyebrow'] }}</span>
-                            <h3 class="font-headline text-headline-sm text-on-primary">{{ $highlight['title'] }}</h3>
-                        </header>
-                        <p class="font-body text-body-md text-on-primary-container">{{ $highlight['description'] }}</p>
-                        <span class="mt-auto inline-flex items-center gap-gutter-xs font-label text-label-lg text-secondary group-hover:text-on-primary transition-colors duration-150">
-                            Lihat Detail
-                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-                        </span>
-                    </a>
-                @endforeach
-            </div>
+            @if ($legalHighlights !== [])
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+                    @foreach ($legalHighlights as $highlight)
+                        <a href="{{ $highlight['href'] }}" class="group bg-primary-container border border-secondary/30 rounded-md p-gutter-lg flex flex-col gap-gutter-md h-full hover:bg-primary-container/80 hover:border-secondary transition-colors duration-150">
+                            <span class="material-symbols-outlined text-headline-md text-secondary" aria-hidden="true">{{ $highlight['icon'] }}</span>
+                            <header class="flex flex-col gap-gutter-xs">
+                                <span class="font-label text-label-sm uppercase text-secondary">{{ $highlight['eyebrow'] }}</span>
+                                <h3 class="font-headline text-headline-sm text-on-primary">{{ $highlight['title'] }}</h3>
+                            </header>
+                            <p class="font-body text-body-md text-on-primary-container">{{ $highlight['description'] }}</p>
+                            <span class="mt-auto inline-flex items-center gap-gutter-xs font-label text-label-lg text-secondary group-hover:text-on-primary transition-colors duration-150">
+                                Lihat Detail
+                                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                            </span>
+                        </a>
+                    @endforeach
+                </div>
+            @else
+                <div class="text-center py-section-sm border border-dashed border-secondary/40 rounded-md bg-primary-container/50">
+                    <p class="font-headline text-headline-sm text-on-primary">Belum ada layanan aktif</p>
+                    <p class="font-body text-body-sm text-on-primary-container mt-gutter-xs">Layanan bantuan hukum yang diaktifkan akan tampil di bagian ini.</p>
+                </div>
+            @endif
         </div>
     </section>
 
@@ -171,11 +174,18 @@
                 </a>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-                @foreach ($articles as $article)
-                    <x-card.article-text :article="$article" />
-                @endforeach
-            </div>
+            @if ($articles !== [])
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+                    @foreach ($articles as $article)
+                        <x-card.article-text :article="$article" />
+                    @endforeach
+                </div>
+            @else
+                <div class="text-center py-section-sm border border-dashed border-outline-variant rounded-md bg-surface-container-lowest">
+                    <p class="font-headline text-headline-sm text-on-surface">Belum ada artikel hukum terbit</p>
+                    <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Artikel yang diterbitkan akan tampil di bagian ini.</p>
+                </div>
+            @endif
         </div>
     </section>
 

@@ -17,6 +17,16 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Disk Penyimpanan Gambar Konten
+    |--------------------------------------------------------------------------
+    | Lokal memakai disk "uploads" (public/uploads). Pada production arahkan
+    | IMAGE_DISK=s3 dan lengkapi kredensial Supabase Storage (S3 compatible).
+    */
+    'image_disk' => env('IMAGE_DISK', 'uploads'),
+
+
+    /*
+    |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------
     |
@@ -42,6 +52,15 @@ return [
             'driver' => 'local',
             'root' => storage_path('app/public'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
+        'uploads' => [
+            'driver' => 'local',
+            'root' => public_path('uploads'),
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/uploads',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,

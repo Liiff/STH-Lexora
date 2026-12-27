@@ -6,21 +6,33 @@ use App\Support\PublicShowcaseData;
 use Illuminate\Contracts\View\View;
 
 /**
- * Controller halaman publik (tahap frontend dengan data dummy statis).
+ * Controller halaman publik.
  *
- * Seluruh data berasal dari App\Support\PublicShowcaseData. Pada tahap backend,
- * sumber data di lapisan tersebut akan diganti dengan query ke database.
+ * Seluruh data bersumber dari database melalui App\Support\PublicShowcaseData;
+ * hanya konten terbit/aktif yang ditampilkan dan detail draf mengembalikan 404.
  */
 class PublicPageController extends Controller
 {
     public function home(): View
     {
+        $featuredNews = PublicShowcaseData::featuredNews();
+        $allNews = PublicShowcaseData::news();
+
+        if ($featuredNews === null && $allNews !== []) {
+            $featuredNews = $allNews[0];
+            $supportingNews = array_slice($allNews, 1, 2);
+        } else {
+            $supportingNews = $featuredNews !== null
+                ? array_slice(PublicShowcaseData::latestNews(4, $featuredNews['slug']), 0, 2)
+                : [];
+        }
+
         return view('public.home', [
-            'featuredNews' => PublicShowcaseData::featuredNews(),
-            'supportingNews' => array_slice(PublicShowcaseData::latestNews(3, PublicShowcaseData::featuredNews()['slug']), 0, 2),
+            'featuredNews' => $featuredNews,
+            'supportingNews' => $supportingNews,
             'announcements' => PublicShowcaseData::announcements(),
             'services' => PublicShowcaseData::serviceCards(),
-            'articles' => array_slice(PublicShowcaseData::articleDirectory(), 0, 3),
+            'articles' => array_slice(PublicShowcaseData::articles(), 0, 3),
         ]);
     }
 

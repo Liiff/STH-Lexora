@@ -3,10 +3,20 @@
 namespace Tests\Feature;
 
 use App\Support\PublicShowcaseData;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class PublicPagesTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed();
+    }
+
     public function test_static_public_pages_render_successfully(): void
     {
         $pages = [

@@ -91,7 +91,14 @@
                     <h2 class="font-label text-label-md uppercase text-gold-text">Artikel Pilihan</h2>
                 </div>
 
-                <x-card.article-featured :article="$featured" />
+                @if ($featured)
+                    <x-card.article-featured :article="$featured" />
+                @else
+                    <div class="text-center py-section-sm border border-dashed border-outline-variant rounded-md bg-surface-container-lowest">
+                        <p class="font-headline text-headline-sm text-on-surface">Belum ada artikel terbit</p>
+                        <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Artikel hukum yang diterbitkan akan tampil di bagian ini.</p>
+                    </div>
+                @endif
             </div>
         </section>
 

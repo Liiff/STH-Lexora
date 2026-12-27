@@ -38,7 +38,14 @@
                 <h2 class="font-label text-label-md uppercase text-gold-text">Berita Utama</h2>
             </div>
 
-            <x-card.news-spotlight :news="$featured" />
+            @if ($featured)
+                <x-card.news-spotlight :news="$featured" />
+            @else
+                <div class="text-center py-section-sm border border-dashed border-outline-variant rounded-md bg-surface">
+                    <p class="font-headline text-headline-sm text-on-surface">Belum ada berita terbit</p>
+                    <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Berita yang diterbitkan akan tampil di bagian ini.</p>
+                </div>
+            @endif
         </div>
     </section>
 
