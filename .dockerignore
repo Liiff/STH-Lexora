@@ -1,0 +1,40 @@
+# Git dan environment (jangan pernah masuk build context)
+.git
+.gitignore
+.env
+.env.*
+.env.backup
+
+# Dependensi host (diinstal ulang di dalam image)
+node_modules
+vendor
+
+# Artefak lokal / dev server (dibangun ulang di dalam image)
+public/build
+public/hot
+public/uploads
+public/storage
+
+# Database lokal dan backup
+database/*.sqlite
+storage/app/backups
+
+# Cache / view / log runtime lokal
+storage/framework/views/*.php
+storage/framework/sessions/*
+storage/framework/cache/data/*
+storage/logs/*.log
+bootstrap/cache/*.php
+.phpunit.result.cache
+.phpunit.cache
+
+# Aset desain, dokumentasi, dan test tidak dibutuhkan saat runtime
+design
+docs
+tests
+
+# File editor / OS
+.idea
+.vscode
+.DS_Store
+Thumbs.db
