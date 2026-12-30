@@ -1,6 +1,6 @@
 # PRD: Portal Sekolah Tinggi Hukum
 
-Penyusun: [Nama] | NIM: [NIM] | Absen/Project: 9
+Absen/Project: 9
 
 ## 1. Latar dan tujuan
 Portal resmi sebuah sekolah tinggi hukum (nama fiktif: STH Lexora) untuk menyampaikan informasi kampus, layanan bantuan hukum, dan artikel hukum. Konten dikelola lewat panel admin.
