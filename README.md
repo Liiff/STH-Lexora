@@ -67,7 +67,7 @@ Dokumentasi kebutuhan produk lengkap tersedia di [`docs/PRD.md`](docs/PRD.md).
 
 - **Backend:** Laravel 13 (PHP `^8.3`)
 - **Frontend:** Laravel Blade, Tailwind CSS v4, Alpine.js, Vite
-- **Database lokal:** MySQL (SQLite in-memory untuk pengujian)
+- **Database lokal:** MySQL
 - **Database production:** PostgreSQL (Supabase)
 - **Penyimpanan gambar:** filesystem lokal (`public/uploads`) saat lokal, Supabase Storage (S3-compatible) saat production
 - **Deployment:** Vercel (container via Dockerfile + FrankenPHP)
